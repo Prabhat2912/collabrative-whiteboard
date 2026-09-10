@@ -1,5 +1,6 @@
 import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
+
 interface FooterProps {
   isFavorite: boolean;
   title: string;
@@ -8,6 +9,7 @@ interface FooterProps {
   onClick: () => void;
   disabled: boolean;
 }
+
 const Footer = ({
   isFavorite,
   title,
@@ -26,21 +28,26 @@ const Footer = ({
   };
 
   return (
-    <div className='p-3  relative bg-white  '>
-      {<p className='text-[13px] truncate max-w-[calc(100%-20px)] '>{title}</p>}
-      <p className='opacity-0 group-hover:opacity-100 transition-opacity text-[11px] text-muted-foreground truncate '>
-        {authorLabel}, {createdAtLabel}
+    <div className='px-3.5 py-3 relative bg-card border-t border-border'>
+      <p className='text-[13px] font-medium tracking-tight text-foreground truncate max-w-[calc(100%-28px)]'>
+        {title}
+      </p>
+      <p className='text-xs text-muted-foreground truncate mt-0.5 tabular-nums'>
+        {authorLabel} · {createdAtLabel}
       </p>
       <button
         onClick={handleClick}
         disabled={disabled}
+        aria-pressed={isFavorite}
+        aria-label={isFavorite ? `Remove ${title} from favorites` : `Add ${title} to favorites`}
         className={cn(
-          "opacity-0 group-hover:opacity-100 transition top-3 right-3 text-muted-foreground absolute hover:text-blue-600 ",
-          disabled && "cursor-not-allowed opacity-75 "
+          "absolute top-3 right-3 rounded-md p-1 text-muted-foreground transition-all duration-200 hover:text-primary focus-visible:opacity-100 focus-visible:outline-none",
+          isFavorite ? "opacity-100" : "opacity-0 group-hover:opacity-100",
+          disabled && "cursor-not-allowed opacity-50"
         )}
       >
         <Star
-          className={cn("h-4 w-4", isFavorite && "fill-blue-600 text-blue-600")}
+          className={cn("h-4 w-4", isFavorite && "fill-primary text-primary")}
         />
       </button>
     </div>

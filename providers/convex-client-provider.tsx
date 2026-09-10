@@ -1,13 +1,9 @@
 "use client";
-import { ClerkProvider, SignIn, useAuth } from "@clerk/nextjs";
+import { ClerkProvider, useAuth } from "@clerk/nextjs";
 import { ConvexProviderWithClerk } from "convex/react-clerk";
-import {
-  AuthLoading,
-  Authenticated,
-  ConvexReactClient,
-  Unauthenticated,
-} from "convex/react";
-import Loading from "@/components/auth/loading";
+import { ConvexReactClient } from "convex/react";
+import { ClerkBadgeHider } from "@/components/clerk-badge-hider";
+import { clerkAppearance } from "@/lib/clerk-appearance";
 
 interface ConvexClientProviderProps {
   children: React.ReactNode;
@@ -21,17 +17,15 @@ export const ConvexClientProvider = ({
   children,
 }: ConvexClientProviderProps) => {
   return (
-    <ClerkProvider>
+    <ClerkProvider
+      appearance={clerkAppearance}
+      signInUrl='/signin'
+      signUpUrl='/signup'
+      afterSignOutUrl='/'
+    >
+      <ClerkBadgeHider />
       <ConvexProviderWithClerk useAuth={useAuth} client={convex}>
-        <Authenticated>{children}</Authenticated>
-        <Unauthenticated>
-          <div className='w-full  flex h-full justify-center items-center'>
-            <SignIn routing='hash' />
-          </div>
-        </Unauthenticated>
-        <AuthLoading>
-          <Loading />
-        </AuthLoading>
+        {children}
       </ConvexProviderWithClerk>
     </ClerkProvider>
   );

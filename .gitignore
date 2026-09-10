@@ -42,3 +42,15 @@ next-env.d.ts
 
 # clerk configuration (can include secrets)
 /.clerk/
+
+# ai coding assistants & design skills (local-only harness files)
+.opencode/
+.agent/
+.gemini/
+.cursor/
+.claude/
+.codex/
+.aider*
+.continue/
+.windsurf/
+.impeccable/

@@ -545,7 +545,7 @@ export const Canvas = ({ boardId }: CanvasProps) => {
   }, [deleteLayers, history]);
 
   return (
-    <main className="h-full w-full relative bg-neutral-100 touch-none">
+    <main className='h-full w-full relative canvas-dot-grid touch-none overflow-hidden'>
       <Info boardId={boardId} />
       <Participants />
       <Toolbar
@@ -584,7 +584,7 @@ export const Canvas = ({ boardId }: CanvasProps) => {
           {canvasState.mode === CanvasMode.SelectionNet &&
             canvasState.current != null && (
               <rect
-                className="fill-blue-500/5 stroke-blue-500 stroke-1 "
+                className='fill-indigo-600/5 stroke-indigo-600 stroke-1'
                 x={Math.min(canvasState.origin.x, canvasState.current.x)}
                 y={Math.min(canvasState.origin.y, canvasState.current.y)}
                 width={Math.abs(canvasState.current.x - canvasState.origin.x)}

@@ -8,22 +8,15 @@ interface UserAvatarProps {
   borderColor?: string;
 }
 
-export const UserAvatar = ({
-  src,
-  name,
-  fallback,
-  borderColor,
-}: UserAvatarProps) => {
+export const UserAvatar = ({ src, name, fallback, borderColor }: UserAvatarProps) => {
   return (
-    <Hint label={name || "Teammate"} side="bottom" sideOffset={18}>
+    <Hint label={name || "Teammate"} side='bottom' sideOffset={18}>
       <Avatar
-        className={`w-8 h-8 border-2 `}
-        style={{ borderColor: borderColor }}
+        className='w-8 h-8 border-2 bg-card'
+        style={{ borderColor: borderColor ?? "var(--border)" }}
       >
-        <AvatarImage src={src} alt={name} />
-        <AvatarFallback className="text-xs font-semibold">
-          {fallback}
-        </AvatarFallback>
+        <AvatarImage src={src} alt={name ?? "Collaborator"} />
+        <AvatarFallback>{fallback}</AvatarFallback>
       </Avatar>
     </Hint>
   );

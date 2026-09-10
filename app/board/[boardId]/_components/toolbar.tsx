@@ -8,7 +8,7 @@ interface ToolbarProps {
   undo: () => void;
   redo: () => void;
   canUndo: boolean;
-  canRedo: boolean;  
+  canRedo: boolean;
 }
 
 export const Toolbar = ({
@@ -18,15 +18,19 @@ export const Toolbar = ({
   redo,
   canUndo,
   canRedo,
-} : ToolbarProps) => {
+}: ToolbarProps) => {
   return (
-    <div className="absolute top-[50%] -translate-y-[50%] left-2 flex flex-col gap-y-4">
-      <div className="bg-white rounded-md p-1.5 flex gap-y-1 flex-col items-center shadow-md">
+    <div className='absolute top-[50%] -translate-y-[50%] left-3 flex flex-col gap-y-2.5'>
+      <div
+        role='toolbar'
+        aria-label='Canvas tools'
+        className='bg-card/95 backdrop-blur-md rounded-2xl border border-border p-1.5 flex gap-y-0.5 flex-col items-center shadow-[0_1px_2px_rgb(24_24_27/0.06),0_8px_24px_-8px_rgb(24_24_27/0.18)]'
+      >
         <ToolButton
-          label = "Select"
-          icon = {MousePointer2}
-          onClick={() => setCanvasState({mode : CanvasMode.None,})}
-          isActive = {
+          label='Select'
+          icon={MousePointer2}
+          onClick={() => setCanvasState({ mode: CanvasMode.None })}
+          isActive={
             canvasState.mode === CanvasMode.None ||
             canvasState.mode === CanvasMode.Translating ||
             canvasState.mode === CanvasMode.SelectionNet ||
@@ -35,83 +39,85 @@ export const Toolbar = ({
           }
         />
         <ToolButton
-          label = "Text"
-          icon = {Type}
-          onClick={() => setCanvasState({
-            mode : CanvasMode.Inserting,
-            layerType: LayerType.Text,
-          })}
-          isActive = {
+          label='Text'
+          icon={Type}
+          onClick={() =>
+            setCanvasState({
+              mode: CanvasMode.Inserting,
+              layerType: LayerType.Text,
+            })
+          }
+          isActive={
             canvasState.mode === CanvasMode.Inserting &&
             canvasState.layerType === LayerType.Text
           }
         />
         <ToolButton
-          label = "Sticky Note"
-          icon = {StickyNote}
-          onClick={() => setCanvasState({
-            mode : CanvasMode.Inserting,
-            layerType: LayerType.Note,
-          })}
-          isActive = {
+          label='Sticky note'
+          icon={StickyNote}
+          onClick={() =>
+            setCanvasState({
+              mode: CanvasMode.Inserting,
+              layerType: LayerType.Note,
+            })
+          }
+          isActive={
             canvasState.mode === CanvasMode.Inserting &&
             canvasState.layerType === LayerType.Note
           }
         />
         <ToolButton
-          label = "Rectangle"
-          icon = {Square}
-          onClick={() => setCanvasState({
-            mode : CanvasMode.Inserting,
-            layerType: LayerType.Rectangle,
-          })}
-          isActive = {
+          label='Rectangle'
+          icon={Square}
+          onClick={() =>
+            setCanvasState({
+              mode: CanvasMode.Inserting,
+              layerType: LayerType.Rectangle,
+            })
+          }
+          isActive={
             canvasState.mode === CanvasMode.Inserting &&
             canvasState.layerType === LayerType.Rectangle
           }
         />
         <ToolButton
-          label = "Ellipse"
-          icon = {Circle}
-          onClick={() => setCanvasState({
-            mode : CanvasMode.Inserting,
-            layerType: LayerType.Ellipse,
-          })}
-          isActive = {
+          label='Ellipse'
+          icon={Circle}
+          onClick={() =>
+            setCanvasState({
+              mode: CanvasMode.Inserting,
+              layerType: LayerType.Ellipse,
+            })
+          }
+          isActive={
             canvasState.mode === CanvasMode.Inserting &&
             canvasState.layerType === LayerType.Ellipse
           }
         />
         <ToolButton
-          label = "Pen"
-          icon = {Pencil}
-          onClick={() => setCanvasState({
-            mode : CanvasMode.Pencil
-          })}
-          isActive = {
-            canvasState.mode === CanvasMode.Pencil
+          label='Pen'
+          icon={Pencil}
+          onClick={() =>
+            setCanvasState({
+              mode: CanvasMode.Pencil,
+            })
           }
+          isActive={canvasState.mode === CanvasMode.Pencil}
         />
       </div>
-      <div className="bg-white rounded-md p-1.5 flex flex-col items-center shadow-md">
-        <ToolButton
-          label = "Undo"
-          icon = {Undo2}
-          onClick={undo}
-          isDisabled = {!canUndo}
-        />
-        <ToolButton
-          label = "Redo"
-          icon = {Redo2}
-          onClick={redo}
-          isDisabled = {!canRedo}
-        />
+      <div className='bg-card/95 backdrop-blur-md rounded-2xl border border-border p-1.5 flex flex-col items-center shadow-[0_1px_2px_rgb(24_24_27/0.06),0_8px_24px_-8px_rgb(24_24_27/0.18)]'>
+        <ToolButton label='Undo' icon={Undo2} onClick={undo} isDisabled={!canUndo} />
+        <ToolButton label='Redo' icon={Redo2} onClick={redo} isDisabled={!canRedo} />
       </div>
     </div>
   );
 };
+
 export function ToolbarSkeleton() {
   return (
-    <div className="absolute top-[50%] -translate-y-[50%] left-2 flex flex-col gap-y-4 bg-white h-[360px] w-[52px] shadow-md " />
+    <div className='absolute top-[50%] -translate-y-[50%] left-3 flex flex-col gap-y-2.5'>
+      <div className='bg-card border border-border rounded-2xl h-[300px] w-[52px] animate-pulse' />
+      <div className='bg-card border border-border rounded-2xl h-[92px] w-[52px] animate-pulse' />
+    </div>
   );
 }

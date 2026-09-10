@@ -12,6 +12,7 @@ import { api } from "@/convex/_generated/api";
 import Actions from "@/components/actions";
 import { MoreHorizontal } from "lucide-react";
 import { toast } from "sonner";
+
 interface BoardCardProps {
   id: string;
   title: string;
@@ -49,30 +50,44 @@ const BoardCard = ({
   const toggleFavourite = () => {
     if (isFavorite) {
       onunFavourite({ id })
-        .then(() => toast.success("Unfavourited"))
-        .catch(() => toast.error("Failed to unfavourite"));
+        .then(() => toast.success("Removed from favorites"))
+        .catch(() => toast.error("Failed to remove favorite"));
     } else {
       onFavourite({ id, orgId })
-        .then(() => toast.success("Favourited"))
-        .catch(() => toast.error("Failed to favourite"));
+        .then(() => toast.success("Added to favorites"))
+        .catch(() => toast.error("Failed to add favorite"));
     }
   };
 
   return (
-    <Link href={`/board/${id}`}>
-      <div className="group aspect-[100/127] rounded-lg border  flex flex-col justify-between overflow-hidden ">
-        <div className="relative w-full h-full p-6 flex items-center bg-amber-50 justify-center">
+    <Link
+      href={`/board/${id}`}
+      className='group block rounded-2xl outline-none focus-visible:ring-ring/25 focus-visible:ring-[3px]'
+    >
+      <div className='aspect-[4/3] rounded-2xl border border-border bg-card flex flex-col overflow-hidden transition-all duration-200 hover:shadow-[0_1px_2px_rgb(24_24_27/0.06),0_8px_24px_-8px_rgb(24_24_27/0.18)] hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-white/20'>
+        <div className='relative w-full flex-1 p-6 flex items-center justify-center bg-zinc-100 dark:bg-white/5'>
+          <div
+            aria-hidden
+            className='absolute inset-0 opacity-60'
+            style={{
+              backgroundImage: "radial-gradient(circle, rgb(24 24 27 / 0.10) 1px, transparent 1.2px)",
+              backgroundSize: "18px 18px",
+            }}
+          />
           <Image
             src={imageUrl}
-            alt={title}
-            width={100}
-            height={100}
-            className="object-contain"
+            alt=''
+            width={96}
+            height={96}
+            className='relative object-contain drop-shadow-sm'
           />
           <Overlay />
-          <Actions id={id} title={title} side="right">
-            <button className="absolute opacity-0 top-1 right-1 group-hover:opacity-100 px-3 py-2 outline-none">
-              <MoreHorizontal className="text-white opacity-75 hover:opacity-100 transition-opacity  " />
+          <Actions id={id} title={title} side='right'>
+            <button
+              aria-label={`Board options for ${title}`}
+              className='absolute opacity-0 group-hover:opacity-100 focus-visible:opacity-100 top-2 right-2 rounded-lg bg-zinc-950/70 p-1.5 outline-none backdrop-blur-sm transition-opacity duration-200 hover:bg-zinc-950/90'
+            >
+              <MoreHorizontal className='h-4 w-4 text-white' />
             </button>
           </Actions>
         </div>
@@ -91,8 +106,8 @@ const BoardCard = ({
 
 BoardCard.Skeleton = function BoardCardSkeleton() {
   return (
-    <div className="group aspect-[100/127] rounded-lg overflow-hidden ">
-      <Skeleton className="h-full w-full" />
+    <div className='aspect-[4/3] rounded-2xl border border-border overflow-hidden bg-card'>
+      <Skeleton className='h-full w-full rounded-none' />
     </div>
   );
 };

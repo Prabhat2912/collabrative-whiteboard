@@ -49,21 +49,21 @@ const Actions = ({ children, side, sideOffset, id, title }: ActionsProps) => {
         className='w-60'
         onClick={(e) => e.stopPropagation()}
       >
-        <DropdownMenuItem onClick={onCopyLink}>
-          <Link2 className='h-4 w-4 mr-2' /> Copy board Link
+        <DropdownMenuItem onClick={onCopyLink} className='cursor-pointer'>
+          <Link2 className='h-4 w-4 mr-2' /> Copy board link
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => onOpen(id, title)}>
+        <DropdownMenuItem onClick={() => onOpen(id, title)} className='cursor-pointer'>
           <Pencil className='h-4 w-4 mr-2' /> Rename
         </DropdownMenuItem>
         <ConfirmModal
           header='Delete board?'
-          description='This will delete the board and all its contents'
+          description='This will delete the board and all of its contents. This action cannot be undone.'
           disabled={pending}
           onConfirm={onDelete}
         >
           <Button
-            variant={"ghost"}
-            className='p-3 cursor-pointer text-sm justify-start w-full font-normal '
+            variant='ghost'
+            className='px-2 py-1.5 cursor-pointer text-sm justify-start w-full font-normal text-destructive hover:text-destructive hover:bg-destructive/10 rounded-lg'
           >
             <Trash2 className='h-4 w-4 mr-2' /> Delete
           </Button>

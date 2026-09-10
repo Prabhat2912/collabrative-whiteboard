@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { Poppins } from "next/font/google";
 import { useRenameModal } from "@/store/use-rename-modal";
 
 import { cn } from "@/lib/utils";
@@ -18,13 +17,8 @@ interface InfoProps {
   boardId: string;
 }
 
-const font = Poppins({
-  subsets: ["latin"],
-  weight: ["600"],
-});
-
 const TabSeperator = () => {
-  return <div className="h-6 w-px bg-neutral-300 mx-2" />;
+  return <div className='h-6 w-px bg-border mx-1.5' aria-hidden />;
 };
 
 export const Info = ({ boardId }: InfoProps) => {
@@ -37,38 +31,38 @@ export const Info = ({ boardId }: InfoProps) => {
   }
 
   return (
-    <div className="absolute top-2  left-2 bg-white rounded-md px-1.5 h-12 flex items-center shadow-md">
-      <Hint label="Go to boards" side="bottom" sideOffset={10}>
-        <Button asChild className="px-2" variant={"board"}>
-          <Link href={"/"} className="flex items-center">
-            <Image src={"/logo.svg"} alt="Board Logo" width={40} height={40} />
-            <span
-              className={cn(
-                "font-semibold text-xl ml-2 text-black",
-                font.className
-              )}
-            >
-              Board
+    <div className='absolute top-3 left-3 bg-card/95 backdrop-blur-md rounded-2xl border border-border pl-1.5 pr-2 h-12 flex items-center shadow-[0_1px_2px_rgb(24_24_27/0.06),0_8px_24px_-8px_rgb(24_24_27/0.18)] max-w-[calc(100vw-7rem)]'>
+      <Hint label='Back to boards' side='bottom' sideOffset={10}>
+        <Button asChild className='px-2 rounded-xl' variant='ghost'>
+          <Link href='/' className='flex items-center gap-2'>
+            <span className='flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-950 p-1 dark:bg-white'>
+              <Image src='/logo.svg' alt='' width={18} height={18} />
+            </span>
+            <span className='font-semibold text-[15px] tracking-tight text-foreground hidden sm:block'>
+              Boards
             </span>
           </Link>
         </Button>
       </Hint>
       <TabSeperator />
-      <Hint label="Edit Title" side="bottom" sideOffset={10}>
+      <Hint label='Rename board' side='bottom' sideOffset={10}>
         <Button
-          variant={"board"}
-          className="text-base font-normal px-2"
+          variant='ghost'
+          className={cn(
+            "text-sm font-medium tracking-tight px-2.5 rounded-xl max-w-[220px]",
+            "truncate"
+          )}
           onClick={() => onOpen(data._id, data.title)}
         >
-          {data.title}
+          <span className='truncate'>{data.title}</span>
         </Button>
       </Hint>
       <TabSeperator />
-      <Actions id={data._id} title={data.title} side="bottom" sideOffset={10}>
+      <Actions id={data._id} title={data.title} side='bottom' sideOffset={10}>
         <div>
-          <Hint label="Main Menu" side="bottom" sideOffset={10}>
-            <Button size={"icon"} variant={"board"}>
-              <Menu />
+          <Hint label='Board menu' side='bottom' sideOffset={10}>
+            <Button size='icon' variant='ghost' aria-label='Board menu' className='rounded-xl'>
+              <Menu className='h-4 w-4' />
             </Button>
           </Hint>
         </div>
@@ -76,8 +70,9 @@ export const Info = ({ boardId }: InfoProps) => {
     </div>
   );
 };
+
 export function InfoSkeleton() {
   return (
-    <div className="absolute top-2 left-2 bg-white rounded-md px-1.5 h-12 flex items-center shadow-md w-[300px]" />
+    <div className='absolute top-3 left-3 bg-card border border-border rounded-2xl h-12 w-[280px] animate-pulse' />
   );
 }

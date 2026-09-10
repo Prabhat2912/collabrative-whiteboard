@@ -77,7 +77,7 @@ export const SelectionTools = memo(
 
     return (
       <div
-        className="absolute p-3 rounded-xl bg-white shadow-sm border flex select-none "
+        className='absolute p-2 rounded-2xl bg-card/95 backdrop-blur-md shadow-[0_1px_2px_rgb(24_24_27/0.06),0_8px_24px_-8px_rgb(24_24_27/0.18)] border border-border flex select-none items-center'
         style={{
           transform: `translate(
             calc(${x}px - 50%),
@@ -86,22 +86,28 @@ export const SelectionTools = memo(
         }}
       >
         <ColorPicker onChange={setFill} />
-        <div className="flex flex-col gap-y-0.5">
-          <Hint label="Bring to front">
-            <Button variant={"board"} size={"icon"} onClick={moveToFront}>
-              <BringToFront />
+        <div className='flex flex-col gap-y-0.5'>
+          <Hint label='Bring to front'>
+            <Button variant='ghost' size='icon' className='rounded-xl' onClick={moveToFront} aria-label='Bring to front'>
+              <BringToFront className='h-4 w-4' />
             </Button>
           </Hint>
-          <Hint label="Send to back" side="bottom">
-            <Button variant={"board"} size={"icon"} onClick={moveToBack}>
-              <SendToBack />
+          <Hint label='Send to back' side='bottom'>
+            <Button variant='ghost' size='icon' className='rounded-xl' onClick={moveToBack} aria-label='Send to back'>
+              <SendToBack className='h-4 w-4' />
             </Button>
           </Hint>
         </div>
-        <div className="flex items-center pl-2 ml-2 border-l border-neutral-200 justify-center">
-          <Hint label="Delete">
-            <Button variant={"board"} size={"icon"} onClick={deleteLayers}>
-              <Trash2 />
+        <div className='flex items-center self-stretch pl-2 ml-2 border-l border-border justify-center'>
+          <Hint label='Delete selection'>
+            <Button
+              variant='ghost'
+              size='icon'
+              className='rounded-xl hover:bg-destructive/10 hover:text-destructive'
+              onClick={deleteLayers}
+              aria-label='Delete selection'
+            >
+              <Trash2 className='h-4 w-4' />
             </Button>
           </Hint>
         </div>
