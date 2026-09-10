@@ -9,7 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useRenameModal } from "@/store/use-rename-modal";
-import { FormEventHandler, useEffect, useState } from "react";
+import { FormEventHandler, useState } from "react";
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
 import { useApiMutation } from "@/hooks/use-api-mutation";
@@ -20,10 +20,14 @@ const RenameModal = () => {
   const { mutate, pending } = useApiMutation(api.board.update);
   const { isOpen, onClose, intialValues } = useRenameModal();
   const [title, setTitle] = useState(intialValues.title);
-
-  useEffect(() => {
+  // Resync the field when the modal is opened for another board.
+  // (Render-time adjustment — the endorsed alternative to sync setState
+  // inside an effect.)
+  const [prevInitialTitle, setPrevInitialTitle] = useState(intialValues.title);
+  if (intialValues.title !== prevInitialTitle) {
+    setPrevInitialTitle(intialValues.title);
     setTitle(intialValues.title);
-  }, [intialValues.title]);
+  }
   const onSubmit: FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
     mutate({

@@ -235,14 +235,18 @@ body,
 /* and permanently hide the "Development mode" badge.                 */
 /* ------------------------------------------------------------------ */
 
-/* Primary, supported selector (Clerk ≥ v5).
-   NOTE: only the official stable badge class is hidden here. Do NOT add
-   guessed `.cl-internal-*` hashed classes or `:has()` parent rules —
-   those matched large Clerk containers and hid entire cards. */
+/* Development-mode badge — verified against the live ClerkJS v6 DOM
+   (in-browser probe on /signin reported the exact chain:
+   p.cl-internal-1wqdbb4 > div.cl-internal-1635k98 > div.cl-footerItem).
+   The label wrapper is hidden, and so is the footer strip holding it —
+   that strip carries the dotted band background and contains nothing
+   else, so both disappear together. If Clerk rotates these hashes in a
+   future release, these rules simply stop matching (the badge comes
+   back; the card is never at risk). */
+.cl-footerItem > div.cl-internal-1635k98,
+.cl-footerItem:has(> div.cl-internal-1635k98),
 .cl-developmentModeBadge {
   display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
 }
 
 /* Safety net: hide Clerk's footer dev row even if class names rotate.
@@ -273,7 +277,7 @@ body,
 .cl-formButtonPrimary,
 .cl-buttonPrimary,
 button[data-localization-key="formButtonPrimary"] {
-  background-color: var(--primary) !important;
+  background: var(--primary) !important;
   background-image: none !important;
   border-radius: 10px !important;
   font-weight: 600 !important;
@@ -284,7 +288,7 @@ button[data-localization-key="formButtonPrimary"] {
 .cl-formButtonPrimary:hover,
 .cl-buttonPrimary:hover {
   filter: brightness(0.94) !important;
-  background-color: var(--primary) !important;
+  background: var(--primary) !important;
   background-image: none !important;
 }
 

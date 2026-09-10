@@ -288,13 +288,13 @@ export const Canvas = ({ boardId }: CanvasProps) => {
 
   const updateSelectionNet = useMutation(
     ({ storage, setMyPresence }, current: Point, origin: Point) => {
-      const layers = storage.get("layers").toImmutable();
+      const layers = storage.get("layers").toJSON();
       setCanvasState({
         mode: CanvasMode.SelectionNet,
         origin,
         current,
       });
-      const layerIds = storage.get("layerIds").toImmutable();
+      const layerIds = storage.get("layerIds").toJSON();
       const ids = findIntersectingLayersWithRectangle(
         layerIds,
         layers,
@@ -307,7 +307,7 @@ export const Canvas = ({ boardId }: CanvasProps) => {
       // Set target positions for animation
       const newTargets: Record<string, { x: number; y: number }> = {};
       for (const id of ids) {
-        const layer = layers.get(id);
+        const layer = layers[id];
         if (layer) {
           newTargets[id] = { x: layer.x, y: layer.y };
         }

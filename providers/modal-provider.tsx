@@ -1,12 +1,14 @@
 "use client";
 import RenameModal from "@/components/modals/rename-modal";
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 
 const ModalProvider = () => {
-  const [isMounted, setIsMounted] = useState(false);
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  // Render modals client-side only (portals need the DOM).
+  const isMounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   if (!isMounted) {
     return null;
   }

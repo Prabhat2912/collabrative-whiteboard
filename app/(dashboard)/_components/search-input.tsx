@@ -5,26 +5,27 @@ import qs from "query-string";
 import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useDebounce } from "use-debounce";
-import { useEffect, useRef, useState, ChangeEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, ChangeEvent } from "react";
 
 export const SearchInput = () => {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [value, setValue] = useState("");
   const [debouncedValue] = useDebounce(value, 500);
-  // Render ⌘K on Apple keyboards, Ctrl+K elsewhere. Resolved after mount
-  // so server and client render identically (no hydration mismatch).
-  const [modLabel, setModLabel] = useState("⌘K");
-  useEffect(() => {
-    const platform =
-      (navigator as Navigator & { userAgentData?: { platform?: string } })
-        .userAgentData?.platform ??
-      navigator.platform ??
-      "";
-    if (!/mac|iphone|ipad|darwin/i.test(platform)) {
-      setModLabel("Ctrl K");
-    }
-  }, []);
+  // Render ⌘K on Apple keyboards, Ctrl+K elsewhere. Read via
+  // useSyncExternalStore so server and client render identically.
+  const modLabel = useSyncExternalStore(
+    () => () => {},
+    () => {
+      const platform =
+        (navigator as Navigator & { userAgentData?: { platform?: string } })
+          .userAgentData?.platform ??
+        navigator.platform ??
+        "";
+      return /mac|iphone|ipad|darwin/i.test(platform) ? "⌘K" : "Ctrl K";
+    },
+    () => "⌘K"
+  );
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setValue(e.target.value);

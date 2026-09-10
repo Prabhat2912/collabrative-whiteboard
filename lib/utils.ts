@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { Camera, Color, Layer, LayerType, PathLayer } from "@/types/canvas";
+import { Camera, Color, LayerType, PathLayer } from "@/types/canvas";
 import { Point, Side, XYWH } from "@/types/canvas";
 
 const COLORS = ["#DC2626", "#D97706", "#059669", "#7C3AED", "#DB2777"];
@@ -59,7 +59,9 @@ export function resizeBounds(bounds: XYWH, corner: Side, point: Point): XYWH {
 
 export function findIntersectingLayersWithRectangle(
   layerIds: readonly string[],
-  layers: ReadonlyMap<string, Layer>,
+  layers: Readonly<
+    Record<string, { x: number; y: number; width: number; height: number } | undefined>
+  >,
   a: Point,
   b: Point
 ) {
@@ -72,7 +74,7 @@ export function findIntersectingLayersWithRectangle(
   const ids = [];
 
   for (const layerId of layerIds) {
-    const layer = layers.get(layerId);
+    const layer = layers[layerId];
     if (!layer) continue;
     const { x, y, width, height } = layer;
 
